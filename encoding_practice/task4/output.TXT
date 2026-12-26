@@ -1,0 +1,10 @@
+Записано по схеме v1: 31 байт, 0c 4d 61 72 74 69 6e f2 14 04 16 64 61 79 64 72 65 61 6d 69 6e 67 0e 68 61 63 6b 69 6e 67 00
+
+1) Читатель v2: новое поле country С default
+   результат: {'userName': 'Martin', 'favoriteNumber': 1337, 'interests': ['daydreaming', 'hacking'], 'country': 'unknown'}
+
+2) Читатель v2: новое поле country БЕЗ default
+   SchemaResolutionError: No default value for field country in Person
+
+3) Бонус: читатель убрал favoriteNumber и поменял порядок
+   результат: {'userName': 'Martin', 'interests': ['daydreaming', 'hacking']}

@@ -1,0 +1,16 @@
+1) Наивная модель (только известные поля)
+   ключи до  : ['createdAt', 'debug', 'favoriteNumber', 'interests', 'userName']
+   ключи после: ['favoriteNumber', 'interests', 'userName']
+   ПОТЕРЯНЫ   : ['createdAt', 'debug']
+
+2) Остаток словаря в extra
+   extra     : {'createdAt': '2026-12-26T00:00:00Z', 'debug': {'source': 'mobile', 'traceId': 42}}
+   после     : {'createdAt': '2026-12-26T00:00:00Z', 'debug': {'source': 'mobile', 'traceId': 42}, 'userName': 'Martin', 'favoriteNumber': 1337, 'interests': ['daydreaming', 'hacking']}
+   совпадает с исходным: True
+
+3) Вложенный конверт data + extra
+   совпадает с исходным: True
+
+4) Для сравнения с protobuf / avro
+   protobuf сохраняет неизвестное поле: True
+   avro ПОТЕРЯЛ неизвестные поля: ['createdAt', 'debug']

@@ -1,0 +1,26 @@
+Писатель v1: user_name=1 (string), favorite_number=2 (int32), interests=3 (repeated string)
+HEX: 0a 06 4d 61 72 74 69 6e 10 b9 0a 1a 0b 64 61 79 64 72 65 61 6d 69 6e 67 1a 07 68 61 63 6b 69 6e 67 (33 байт)
+
+1) Читатель переименовал поля, номера оставил
+   схемы читателя: [('full_name', 1, 'TYPE_STRING'), ('age', 2, 'TYPE_INT32'), ('tags', 3, 'TYPE_STRING')]
+   распознано    : [('full_name', 1, 'Martin'), ('age', 2, '1337'), ('tags', 3, "['daydreaming', 'hacking']")]
+   все поля      : {'full_name': 'Martin', 'age': 1337, 'tags': ['daydreaming', 'hacking']}
+   повторная сериализация: 33 байт, набор байтов сохранён: True (неизвестные поля переносятся в конец сообщения)
+
+2) Читатель перенёс user_name: 1 -> 4
+   схемы читателя: [('user_name', 4, 'TYPE_STRING'), ('favorite_number', 2, 'TYPE_INT32'), ('interests', 3, 'TYPE_STRING')]
+   распознано    : [('favorite_number', 2, '1337'), ('interests', 3, "['daydreaming', 'hacking']")]
+   все поля      : {'user_name': '', 'favorite_number': 1337, 'interests': ['daydreaming', 'hacking']}
+   повторная сериализация: 33 байт, набор байтов сохранён: True (неизвестные поля переносятся в конец сообщения)
+
+3) Читатель поменял номера 1 и 2 местами
+   схемы читателя: [('favorite_number', 1, 'TYPE_INT32'), ('user_name', 2, 'TYPE_STRING'), ('interests', 3, 'TYPE_STRING')]
+   распознано    : [('interests', 3, "['daydreaming', 'hacking']")]
+   все поля      : {'favorite_number': 0, 'user_name': '', 'interests': ['daydreaming', 'hacking']}
+   повторная сериализация: 33 байт, набор байтов сохранён: True (неизвестные поля переносятся в конец сообщения)
+
+4) Читатель объявил поле 2 как sint32 вместо int32
+   схемы читателя: [('user_name', 1, 'TYPE_STRING'), ('delta', 2, 'TYPE_SINT32'), ('interests', 3, 'TYPE_STRING')]
+   распознано    : [('user_name', 1, 'Martin'), ('delta', 2, '-669'), ('interests', 3, "['daydreaming', 'hacking']")]
+   все поля      : {'user_name': 'Martin', 'delta': -669, 'interests': ['daydreaming', 'hacking']}
+   повторная сериализация: 33 байт, набор байтов сохранён: True (неизвестные поля переносятся в конец сообщения)
