@@ -1,1 +1,32 @@
-# encoding_practice
+# Практика: кодирование данных и эволюция схем
+
+Выполнено с помощью OpenCode. Все скрипты запускаются командой `python имя_файла.py`.
+
+## Задача 1. Сравнение размеров
+- Файл: `task1/serialize_formats.py`
+- Запуск: `python serialize_formats.py`
+- Вывод: `task1/output.txt`
+- Проверка: **81 / 66 / 33 / 32** — совпало.
+
+## Задача 2. Потеря неизвестного поля
+- `task2/unknown_fields_demo.py` — демонстрация потери `photoURL`.
+- Вывод: `task2/output.txt`
+
+## Задача 3. Ручной разбор Protobuf
+- `task3/person_protobuf_hex.py`
+- Вывод с hex и пояснениями: `task3/output.txt`
+
+## Задача 4. Эволюция схемы в Avro
+- `task4/avro_schema_evolution.py`
+- Вывод: сначала с default (работает), потом без default (ошибка).
+
+## Задача 5. Смена номера поля в Protobuf
+- `task5/protobuf_field_numbers.py`
+- Вывод: поле «пропало», так как читатель ищет другой номер.
+
+## Задача 6. Идемпотентность /pay
+- `task6/pay_idempotency_demo.py`
+- Демонстрация двойного списания и исправление через `Idempotency-Key`.
+
+## Скриншоты диалога с OpenCode
+Лежат в папке `screenshots/`.
